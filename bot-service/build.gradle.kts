@@ -6,4 +6,8 @@ plugins {
 
 dependencies {
     implementation(project(":common-events"))
+    implementation("org.springframework.boot:spring-boot-starter-web")
+    implementation("org.springframework.boot:spring-boot-starter-data-jpa")
+    implementation("org.flywaydb:flyway-core:13.15.0")
+    implementation("org.postgresql:postgresql:42.7.15")
 }
