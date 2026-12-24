@@ -1,2 +1,2 @@
-create table bot_db(id int);
-create table match_db(id int);
+CREATE DATABASE botdb;
+CREATE DATABASE matchdb;

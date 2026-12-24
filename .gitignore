@@ -35,4 +35,4 @@ build
 
 .idea/
 *.iml
-.env
+.env.example
