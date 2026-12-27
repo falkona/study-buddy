@@ -8,15 +8,15 @@ CREATE TABLE IF NOT EXISTS app_user (
     timezone varchar(64) NOT NULL,
     digest_hour integer NOT NULL,
     always_digest boolean NOT NULL,
-    status varchar(16) NOT NULL,
+    status varchar(16) NOT NULL DEFAULT 'ONBOARDING',
     consent_at timestamptz,
     created_at timestamptz NOT NULL,
-    CONSTRAINT check_digest_hour CHECK (digest_hour BETWEEN 0 AND 23),
-    CHECK (status IN ('ONBOARDING', 'ACTIVE', 'PAUSED', 'BLOCKEDBOT', 'HIDDEN'))
+    CONSTRAINT chk_digest_hour CHECK (digest_hour BETWEEN 0 AND 23),
+    CONSTRAINT chk_status CHECK (status IN ('ONBOARDING', 'ACTIVE', 'PAUSED', 'BLOCKEDBOT', 'HIDDEN'))
 );
 CREATE TABLE IF NOT EXISTS dialog_state (
     user_id bigint PRIMARY KEY REFERENCES app_user (id),
-    current_state varchar(16),
+    current_state varchar(32) NOT NULL,
     payload jsonb,
     updated_at timestamptz NOT NULL
 );
