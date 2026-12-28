@@ -7,3 +7,7 @@ plugins {
 dependencies {
     implementation(project(":common-events"))
 }
+
+tasks.bootJar {
+    enabled = false
+}
