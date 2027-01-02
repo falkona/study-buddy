@@ -25,9 +25,10 @@ public class MigrationsIT {
 
         assertThat(tables).contains(
                 "app_user",
-                "skill",
-                "platform",
-                "learning_goal"
+                "dialog_state",
+                "profile",
+                "contact_request",
+                "complaint"
         );
     }
 }

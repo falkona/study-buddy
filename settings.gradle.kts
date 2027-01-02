@@ -12,5 +12,3 @@ plugins {
 
 rootProject.name = "study-buddy"
 include("bot-service")
-include("matcher-service")
-include("common-events")
